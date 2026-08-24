@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #070a13;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #eef1f7;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #8b7bff;
+  color: #070a13;
+}
+
+/* Slim, quiet scrollbar so it doesn't fight the dark canvas */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+
+/* Remove number input spinners for a cleaner, custom field look */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+.field-focus-ring:focus-within {
+  border-color: rgba(139, 123, 255, 0.65);
+  box-shadow: 0 0 0 3px rgba(139, 123, 255, 0.15);
+}
+
+.slider-track {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+.slider-track::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f2f0ff;
+  border: 3px solid #8b7bff;
+  box-shadow: 0 0 0 4px rgba(139, 123, 255, 0.15);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.slider-track::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.slider-track::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f2f0ff;
+  border: 3px solid #8b7bff;
+  box-shadow: 0 0 0 4px rgba(139, 123, 255, 0.15);
+  cursor: pointer;
+}
+.slider-track::-moz-range-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
