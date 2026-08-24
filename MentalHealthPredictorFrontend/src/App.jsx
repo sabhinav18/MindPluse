@@ -55,18 +55,18 @@ const COUNTRY_SUGGESTIONS = [
 ];
 
 const initialForm = {
-  age: '',
-  gender: '',
-  country: '',
-  academic_level: '',
-  most_used_platform: '',
-  purpose_of_use: '',
-  avg_daily_usage_hours: 0,
-  daily_unlocks: '',
-  study_hours: 0,
-  physical_activity_hours: 0,
-  sleep_hours_per_night: 0,
-  stress_level: ''
+  age: 21,
+  gender: 'Male',
+  country: 'India',
+  academic_level: 'Undergraduate',
+  most_used_platform: 'Instagram',
+  purpose_of_use: 'Entertainment',
+  avg_daily_usage_hours: 4,
+  daily_unlocks: 60,
+  study_hours: 3,
+  physical_activity_hours: 1,
+  sleep_hours_per_night: 7,
+  stress_level: 'Medium'
 };
 
 export default function App() {
@@ -77,90 +77,31 @@ export default function App() {
 
   const setField = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
 
-  // async function handleSubmit(e) {
-  //   e.preventDefault();
-  //   setStatus('loading');
-  //   setErrorMsg('');
-  //   try {
-  //     const res = await fetch(`${API_BASE}/predict`, {
-  //       method: 'POST',
-  //       headers: { 'Content-Type': 'application/json' },
-  //       body: JSON.stringify(form)
-  //     });
-
-  //     if (!res.ok) {
-  //       const detail = await res.json().catch(() => null);
-  //       throw new Error(detail?.detail ? JSON.stringify(detail.detail) : `Request failed (${res.status})`);
-  //     }
-
-  //     const data = await res.json();
-  //     setResult(data.predicted_mental_health_score);
-  //     setStatus('success');
-  //   } catch (err) {
-  //     setErrorMsg(
-  //       err.message?.includes('Failed to fetch')
-  //         ? 'Could not reach the API. Make sure your FastAPI server is running on http://127.0.0.1:8000.'
-  //         : err.message
-  //     );
-  //     setStatus('error');
-  //   }
-  // }
-
   async function handleSubmit(e) {
     e.preventDefault();
-
-    const emptyField = findEmptyField();
-
-    if (emptyField) {
-      setStatus('error');
-      setErrorMsg(`Please fill in the ${emptyField.replaceAll('_', ' ')} field.`);
-      return;
-    }
-
-    // Extra validation for gender
-    if (!['Male', 'Female'].includes(form.gender)) {
-      setStatus('error');
-      setErrorMsg('Please select either Male or Female.');
-      return;
-    }
-
     setStatus('loading');
     setErrorMsg('');
-
     try {
-      const payload = {
-        ...form,
-        gender: form.gender.trim(),
-      };
-
       const res = await fetch(`${API_BASE}/predict`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form)
       });
 
-      const data = await res.json();
-
       if (!res.ok) {
-        throw new Error(
-          data?.detail
-            ? JSON.stringify(data.detail)
-            : `Request failed (${res.status})`
-        );
+        const detail = await res.json().catch(() => null);
+        throw new Error(detail?.detail ? JSON.stringify(detail.detail) : `Request failed (${res.status})`);
       }
 
+      const data = await res.json();
       setResult(data.predicted_mental_health_score);
       setStatus('success');
-
     } catch (err) {
       setErrorMsg(
         err.message?.includes('Failed to fetch')
-          ? 'Could not reach the prediction API.'
+          ? 'Could not reach the API. Make sure your FastAPI server is running on https://mindpluse-kf2n.onrender.com.'
           : err.message
       );
-
       setStatus('error');
     }
   }
