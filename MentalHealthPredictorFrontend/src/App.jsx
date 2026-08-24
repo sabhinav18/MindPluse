@@ -21,7 +21,7 @@ import Particles from './components/Particles/Particles.jsx';
 import { FieldShell, TextInput, SelectInput, SliderInput } from './components/ui/FormControls.jsx';
 import ScoreGauge from './components/ScoreGauge.jsx';
 
-const API_BASE = 'http://127.0.0.1:8000';
+const API_BASE = 'https://mindpluse-kf2n.onrender.com';
 
 const GENDER_OPTIONS = ['Male', 'Female'];
 const ACADEMIC_OPTIONS = ['Undergraduate', 'Graduate', 'High School'];
